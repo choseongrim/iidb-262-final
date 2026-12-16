@@ -9,183 +9,399 @@
     <script src="./script/toggle.js">
       defer
     </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./style.css" />
     <script src="./script.js" defer></script>
   </head>
   <body>
-    <!doctype html>
-    <html lang="en">
-      <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>KOSPI Fall / June 2–8, 2026</title>
-        <link rel="stylesheet" href="style.css" />
-        <script src="script.js" defer></script>
-      </head>
-      <body>
-        <header>
-          <button class="brand" data-home>KOSPI / 2026</button>
-          <span class="location">MARKET ARCHIVE / SEOUL, KR</span>
-          <nav>
-            <button data-home>Overview</button>
-            <button data-timeline>Timeline ↗</button>
-            <button data-about>About</button>
-            <button
-              id="toggle"
-              aria-controls="report"
-              aria-expanded="true"
-              aria-label="Toggle market report"
+    <header>
+      <button class="brand" data-home>KOSPI / 2026</button>
+      <span class="location">MARKET ARCHIVE / SEOUL, KR</span>
+      <nav>
+        <button data-home>Overview</button>
+        <button data-timeline>Timeline ↗</button>
+        <button data-about>About</button>
+        <button
+          id="toggle"
+          aria-controls="report"
+          aria-expanded="true"
+          aria-label="Toggle market report"
+        >
+          <i></i>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="poster" aria-label="KOSPI Fall poster">
+        <div class="axis">
+          <button class="peak" data-day="0">
+            <em>June 02 / 2026</em><strong>8,801.49</strong
+            ><span>Record close</span>
+          </button>
+          <button
+            class="signal"
+            id="secret"
+            aria-label="Discover Warren Buffett"
+            title="Discover Warren Buffett"
+          ></button>
+          <h1>
+            <small>2026</small><span>KOSPI</span
+            ><button
+              class="crash-trigger"
+              aria-label="FALL, press three times for hidden mode"
             >
-              <i></i>
+              FALL
             </button>
-          </nav>
-        </header>
-        <main>
-          <section class="poster" aria-label="KOSPI Fall poster">
-            <div class="axis">
-              <button class="peak" data-day="0">
-                <em>June 02 / 2026</em><strong>8,801.49</strong
-                ><span>Record close</span>
-              </button>
-              <div class="signal" aria-hidden="true"></div>
-              <h1><small>2026</small><span>KOSPI</span><b>FALL</b></h1>
-              <div class="stripes" aria-hidden="true"></div>
-              <button
-                class="bar first"
-                data-day="1"
-                aria-label="June 4, down 1.84%"
-              >
-                <b>−1.84%</b>
-              </button>
-              <button
-                class="bar second"
-                data-day="2"
-                aria-label="June 5, down 5.54%"
-              >
-                <b>−5.54%</b>
-              </button>
-              <button
-                class="bar third"
-                data-day="3"
-                aria-label="June 8, down 8.29%"
-              >
-                <span
-                  >Korea Composite Stock Price Index &nbsp; • &nbsp; Seoul,
-                  South Korea</span
-                ><b>−8.29%</b>
-              </button>
-              <button class="summary" data-timeline>
-                <span
-                  >Three trading sessions erased 1,317.08 points from the
-                  KOSPI.<br />Follow the decline from the June 2 peak to the
-                  close on June 8.</span
-                >
-              </button>
-              <button class="explore" data-timeline>
-                <span>Explore the timeline ↗</span>
-              </button>
-              <button class="month" data-timeline>
-                <span>June 2026</span>
-              </button>
-            </div>
-            <button class="mark" data-about aria-label="About Market Archive">
-              <svg viewBox="0 0 100 42" aria-hidden="true">
-                <path
-                  d="M0 42V0L21 21 42 0V42H32V24L21 35 10 24V42ZM45 42L72 0 100 42H87L72 19 63 32H76L82 42Z"
-                />
-              </svg>
-              market archive
-            </button>
-          </section>
-          <div class="quick" aria-label="Trading sessions">
-            <button>Jun 02<b>Peak</b></button>
-            <button>Jun 04<b>−1.84%</b></button>
-            <button>Jun 05<b>−5.54%</b></button>
-            <button>Jun 08<b>−8.29%</b></button>
+          </h1>
+          <div class="stripes" aria-hidden="true"></div>
+          <button
+            class="bar first"
+            data-day="1"
+            aria-label="June 4, down 1.84%"
+          >
+            <b>−1.84%</b>
+          </button>
+          <button
+            class="bar second"
+            data-day="6"
+            aria-label="June 5, down 5.54%"
+          >
+            <b>−5.54%</b>
+          </button>
+          <button
+            class="bar third"
+            data-day="2"
+            aria-label="June 8, down 8.29%"
+          >
+            <span
+              >Korea Composite Stock Price Index &nbsp; • &nbsp; Seoul, South
+              Korea</span
+            ><b>−8.29%</b>
+          </button>
+          <button class="summary" data-card="4">
+            <span
+              >Market interruptions · Circuit breakers &amp; short selling<br />Explore
+              the events behind the volatility.</span
+            >
+          </button>
+          <button class="explore" data-card="5">
+            <span>Explore the timeline ↗</span>
+          </button>
+          <button class="month" data-card="3">
+            <span>June–Dec 2026</span>
+          </button>
+        </div>
+        <button class="mark" data-about aria-label="About Market Archive">
+          <svg viewBox="0 0 100 42" aria-hidden="true">
+            <path
+              d="M0 42V0L21 21 42 0V42H32V24L21 35 10 24V42ZM45 42L72 0 100 42H87L72 19 63 32H76L82 42Z"
+            />
+          </svg>
+          market archive
+        </button>
+      </section>
+      <section class="mobile-story" aria-label="Swipe through market snapshots">
+        <div class="story-heading">
+          <small>Market snapshots</small
+          ><output id="story-count">01 / 10</output>
+        </div>
+        <div class="story-controls">
+          <button id="prev-story" aria-label="Previous snapshot">←</button>
+          <div class="story-value" aria-live="polite">
+            <span id="story-date">June 02</span
+            ><strong id="story-price">8,801.49</strong>
           </div>
-          <aside id="report" aria-label="Market report">
-            <div class="heading">
-              <h2>June 2–8, 2026</h2>
-              <button id="close" aria-label="Close report">×</button>
-            </div>
-            <div class="labels">
-              <b>Three trading sessions</b><span>Close / Change</span>
-            </div>
-            <details>
-              <summary>
-                <time datetime="2026-06-02">Jun 02</time><span>8,801.49</span
-                ><b>Peak</b>
-              </summary>
-              <article>
-                <h3>Record close</h3>
-                <p>
-                  The KOSPI closed above 8,800 for the first time. This peak is
-                  the starting point for the three declines that followed.
-                </p>
-              </article>
-            </details>
-            <details>
-              <summary>
-                <time datetime="2026-06-04">Jun 04</time><span>8,639.41</span
-                ><b>−1.84%</b>
-              </summary>
-              <article>
-                <h3>First decline · −162.08 pts</h3>
-                <p>
-                  The index slipped below 8,700 in the first session after the
-                  peak. This was the smallest of the three daily losses.
-                </p>
-              </article>
-            </details>
-            <details>
-              <summary>
-                <time datetime="2026-06-05">Jun 05</time><span>8,160.59</span
-                ><b>−5.54%</b>
-              </summary>
-              <article>
-                <h3>Losses accelerate · −478.82 pts</h3>
-                <p>
-                  Friday’s loss was nearly three times Thursday’s. By the
-                  weekend, the index had lost 640.90 points from its peak.
-                </p>
-              </article>
-            </details>
-            <details>
-              <summary>
-                <time datetime="2026-06-08">Jun 08</time><span>7,484.41</span
-                ><b>−8.29%</b>
-              </summary>
-              <article>
-                <h3>Below 7,500 · −676.18 pts</h3>
-                <p>
-                  Monday’s drop exceeded the previous two losses combined. The
-                  index ended the session 1,317.08 points below the June 2
-                  close.
-                </p>
-              </article>
-            </details>
-            <div class="total"><strong>−1,317.08 pts</strong>Net change</div>
-            <button class="cta" data-timeline>
-              Explore the timeline <span>↗</span>
-            </button>
-            <footer>Korea Composite Stock Price Index</footer>
-          </aside>
-        </main>
-        <dialog aria-labelledby="about-title">
+          <button id="next-story" aria-label="Next snapshot">→</button>
+        </div>
+        <div class="story-track" aria-hidden="true"><i></i></div>
+        <button id="story-open">Open snapshot ↗</button>
+      </section>
+      <div class="quick" aria-label="Market content">
+        <button data-card="0">June peak</button
+        ><button data-card="1">June 4</button>
+        <button data-card="2">June 8</button
+        ><button data-card="3">Chart</button>
+        <button data-card="4">Events</button
+        ><button data-card="5">Latest</button
+        ><button data-card="6">June 5</button>
+      </div>
+      <aside id="report" aria-label="Market report">
+        <div class="heading">
+          <h2>Market archive</h2>
+          <button id="close" aria-label="Close report">×</button>
+        </div>
+        <p class="subhead">KOSPI · June–December 2026</p>
+        <section class="replay" aria-label="Market replay">
+          <div>
+            <small>Market replay</small
+            ><output id="replay-label" for="replay">Jun 02</output>
+          </div>
+          <input
+            id="replay"
+            type="range"
+            min="0"
+            max="6"
+            step="1"
+            value="0"
+            aria-label="Explore market sessions"
+          />
+          <p>Drag to explore the archive.</p>
+        </section>
+        <div class="cards">
+          <details data-id="0">
+            <summary>
+              <small>01 · Peak</small><strong>June 02</strong><b>8,801.49</b>
+            </summary>
+            <article>
+              <h3>Record close</h3>
+              <p>
+                The KOSPI closed at 8,801.49, up 0.15% from the previous
+                session.
+              </p>
+              <a href="https://www.yna.co.kr/view/AKR20260602130900008"
+                >Yonhap ↗</a
+              >
+            </article>
+          </details>
+          <details data-id="1">
+            <summary>
+              <small>02 · Decline</small><strong>June 04</strong><b>−1.84%</b>
+            </summary>
+            <article>
+              <h3>Foreign selling</h3>
+              <p>
+                The index closed at 8,639.41 amid foreign selling and a
+                won-dollar exchange rate above 1,530.
+              </p>
+              <a href="https://www.seoul.co.kr/news/2026/06/04/20260604500219"
+                >Seoul Shinmun ↗</a
+              >
+            </article>
+          </details>
+          <details data-id="2">
+            <summary>
+              <small>03 · Circuit breaker</small><strong>June 08</strong
+              ><b>−8.29%</b>
+            </summary>
+            <article>
+              <h3>Trading interrupted</h3>
+              <p>
+                Semiconductor shares fell sharply. Circuit breakers were
+                activated in both KOSPI and KOSDAQ. KOSPI closed at 7,484.41.
+              </p>
+              <a href="https://www.yna.co.kr/view/AKR20260608041352008"
+                >Yonhap ↗</a
+              >
+            </article>
+          </details>
+          <details data-id="3">
+            <summary>
+              <small>04 · Index chart</small><strong>June–December</strong
+              ><b>↗</b>
+            </summary>
+            <article>
+              <h3>Selected closing levels</h3>
+              <img
+                class="chart"
+                src="market-chart.svg"
+                alt="Selected KOSPI closes decline from 8,801 in June to 5,040 on December 16"
+              />
+              <p>
+                Selected dates, not daily prices. Lines connect observations for
+                reference.
+              </p>
+              <a href="#sources">Data sources ↓</a>
+            </article>
+          </details>
+          <details data-id="4">
+            <summary>
+              <small>05 · Market events</small><strong>Trading alerts</strong
+              ><b>↗</b>
+            </summary>
+            <article>
+              <div class="events">
+                <section>
+                  <time>June 26</time>
+                  <h3>Circuit breaker</h3>
+                  <button class="demo" data-breaker>
+                    ▶ Replay circuit breaker
+                  </button>
+                  <p>
+                    KOSPI trading was halted for 20 minutes after an intraday
+                    drop of more than 8%.
+                  </p>
+                  <a href="https://en.yna.co.kr/view/AEN20260626005600320"
+                    >Yonhap ↗</a
+                  >
+                </section>
+                <section>
+                  <time>October 15</time>
+                  <h3>Both markets halted</h3>
+                  <button class="demo" data-breaker>
+                    ▶ Replay circuit breaker
+                  </button>
+                  <p>
+                    Level-one circuit breakers were triggered on KOSPI and
+                    KOSDAQ.
+                  </p>
+                  <a href="https://www.yna.co.kr/view/AKR20261015093551008"
+                    >Yonhap ↗</a
+                  >
+                </section>
+                <section>
+                  <time>December 16</time>
+                  <h3>Short-selling alert</h3>
+                  <p>
+                    KRX KIND listed KG Inicis for an overheated short-selling
+                    designation and an extension for ITCEN Entec. These are
+                    individual KOSDAQ stocks.
+                  </p>
+                  <a href="https://kind.krx.co.kr/">KRX KIND ↗</a>
+                </section>
+              </div>
+            </article>
+          </details>
+          <details data-id="5">
+            <summary>
+              <small>06 · Latest close</small><strong>December 16</strong
+              ><b>5,039.69</b>
+            </summary>
+            <article>
+              <h3>Back above 5,000</h3>
+              <p>
+                KOSPI gained 0.59% after falling to 4,862.12 intraday. KOSDAQ
+                closed at 732.52, down 1.08%.
+              </p>
+              <a href="https://www.yna.co.kr/view/AKR20261216139500008"
+                >Yonhap ↗</a
+              >
+            </article>
+          </details>
+          <details data-id="6">
+            <summary>
+              <small>June session · June 05</small
+              ><strong>Second decline</strong><b>−5.54%</b>
+            </summary>
+            <article>
+              <h3>8,160.59 close</h3>
+              <p>
+                The index lost 478.82 points as semiconductor shares weakened
+                following the US chip selloff.
+              </p>
+              <a
+                href="https://file.alphasquare.co.kr/media/pdfs/market-report/520260608KB%EC%A6%9D%EA%B6%8C.pdf"
+                >KB research ↗</a
+              >
+            </article>
+          </details>
+        </div>
+        <footer id="sources">
+          <h3>Chart sources</h3>
+          <a href="https://www.yna.co.kr/view/AKR20260602130900008"
+            >June · Yonhap</a
+          >
+          <a href="https://www.yna.co.kr/view/AKR20260731119651008"
+            >July · Yonhap</a
+          >
+          <a href="https://www.yna.co.kr/amp/view/AKR20260831140000008"
+            >August · Yonhap</a
+          >
+          <a href="https://www.newspim.com/news/view/20260930001091"
+            >September · NewsPim</a
+          >
+          <a href="https://snowshagal.com/market/2026-10-30/"
+            >October · Snowshagal</a
+          >
+          <a href="https://snowshagal.com/market/2026-11-30/"
+            >November · Snowshagal</a
+          >
+          <a href="https://www.yna.co.kr/view/AKR20261216139500008"
+            >December · Yonhap</a
+          >
+        </footer>
+      </aside>
+    </main>
+    <dialog id="about" aria-labelledby="about-title">
+      <form method="dialog"><button aria-label="Close about">×</button></form>
+      <h2 id="about-title">Market Archive</h2>
+      <p>
+        This archive follows selected KOSPI sessions from June to December 2026.
+        Select the poster or a card to explore the market.
+      </p>
+      <p>Design reference · Design Culture Now</p>
+    </dialog>
+    <dialog id="crash" aria-labelledby="crash-title">
+      <div class="crash-stage" aria-hidden="true"></div>
+      <div class="crash-copy">
+        <small>Hidden mode · 01</small>
+        <h2 id="crash-title">Market Crash</h2>
+        <p>Illustrative market simulation</p>
+        <div class="crash-actions">
+          <button id="crash-replay" class="demo">
+            Replay <span aria-hidden="true">↻</span>
+          </button>
           <form method="dialog">
-            <button aria-label="Close about">×</button>
+            <button class="demo">
+              Exit mode <span aria-hidden="true">×</span>
+            </button>
           </form>
-          <h2 id="about-title">Market Archive</h2>
-          <p>
-            This poster follows the KOSPI from June 2 to June 8, 2026. Each blue
-            bar shows the percentage change from the previous close. Select a
-            bar to read about that session.
-          </p>
-          <p>Design reference · Design Culture Now</p>
-        </dialog>
-      </body>
-    </html>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="halt" aria-labelledby="halt-title">
+      <div class="halt-heading">
+        <div>
+          <small>Market simulation</small>
+          <h2 id="halt-title">Circuit breaker</h2>
+        </div>
+        <form method="dialog">
+          <button aria-label="Close replay">×</button>
+        </form>
+      </div>
+      <div class="halt-chart" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <p id="halt-status" role="status">Replay of a trading halt.</p>
+      <div class="halt-actions">
+        <button id="replay-halt" class="demo">
+          <span>Replay again</span><span aria-hidden="true">↻</span>
+        </button>
+      </div>
+      <p class="credit">
+        Illustrative motion · Trading resumes after the halt.
+      </p>
+    </dialog>
+    <dialog id="buffett" aria-labelledby="buffett-title">
+      <form method="dialog">
+        <button aria-label="Close Warren Buffett">×</button>
+      </form>
+      <small>Hidden archive · 01</small>
+      <h2 id="buffett-title">Warren Buffett</h2>
+      <img
+        class="portrait"
+        src="./image(1).webp"
+        alt="Warren Buffett memorial, 1930–2026"
+        onerror="
+          this.hidden = true;
+          this.nextElementSibling.hidden = false;
+        "
+      />
+      <p class="image-fallback" hidden>
+        Add image(1).webp beside index.html to display the memorial.
+      </p>
+      <p>
+        Born in Omaha in 1930, Buffett studied under Benjamin Graham at
+        Columbia. He took control of Berkshire Hathaway in 1965 and built it
+        into a diversified holding company. His approach emphasized long-term
+        ownership and the value of a business.
+      </p>
+      <a
+        href="https://www.hbs.edu/leadership/20th-century-leaders/details?profile=warren_e_buffett"
+        >Harvard Business School biography ↗</a
+      >
+      <p class="credit">
+        <a href="https://www.berkshirehathaway.com/news/dec0126.pdf"
+          >Berkshire Hathaway memorial ↗</a
+        >
+      </p>
+    </dialog>
   </body>
 </html>
