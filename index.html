@@ -6,8 +6,186 @@
     <title>[IIDB262] 조성림 202520319</title>
     <link rel="stylesheet" href="style/reset.css" />
     <link rel="stylesheet" href="style/style.css" />
+    <script src="./script/toggle.js">
+      defer
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
   </head>
   <body>
-    <h1>여기에 포스터 내용이 들어갑니다 줄이 잘 바뀌는지 확인용</h1>
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>KOSPI Fall / June 2–8, 2026</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js" defer></script>
+      </head>
+      <body>
+        <header>
+          <button class="brand" data-home>KOSPI / 2026</button>
+          <span class="location">MARKET ARCHIVE / SEOUL, KR</span>
+          <nav>
+            <button data-home>Overview</button>
+            <button data-timeline>Timeline ↗</button>
+            <button data-about>About</button>
+            <button
+              id="toggle"
+              aria-controls="report"
+              aria-expanded="true"
+              aria-label="Toggle market report"
+            >
+              <i></i>
+            </button>
+          </nav>
+        </header>
+        <main>
+          <section class="poster" aria-label="KOSPI Fall poster">
+            <div class="axis">
+              <button class="peak" data-day="0">
+                <em>June 02 / 2026</em><strong>8,801.49</strong
+                ><span>Record close</span>
+              </button>
+              <div class="signal" aria-hidden="true"></div>
+              <h1><small>2026</small><span>KOSPI</span><b>FALL</b></h1>
+              <div class="stripes" aria-hidden="true"></div>
+              <button
+                class="bar first"
+                data-day="1"
+                aria-label="June 4, down 1.84%"
+              >
+                <b>−1.84%</b>
+              </button>
+              <button
+                class="bar second"
+                data-day="2"
+                aria-label="June 5, down 5.54%"
+              >
+                <b>−5.54%</b>
+              </button>
+              <button
+                class="bar third"
+                data-day="3"
+                aria-label="June 8, down 8.29%"
+              >
+                <span
+                  >Korea Composite Stock Price Index &nbsp; • &nbsp; Seoul,
+                  South Korea</span
+                ><b>−8.29%</b>
+              </button>
+              <button class="summary" data-timeline>
+                <span
+                  >Three trading sessions erased 1,317.08 points from the
+                  KOSPI.<br />Follow the decline from the June 2 peak to the
+                  close on June 8.</span
+                >
+              </button>
+              <button class="explore" data-timeline>
+                <span>Explore the timeline ↗</span>
+              </button>
+              <button class="month" data-timeline>
+                <span>June 2026</span>
+              </button>
+            </div>
+            <button class="mark" data-about aria-label="About Market Archive">
+              <svg viewBox="0 0 100 42" aria-hidden="true">
+                <path
+                  d="M0 42V0L21 21 42 0V42H32V24L21 35 10 24V42ZM45 42L72 0 100 42H87L72 19 63 32H76L82 42Z"
+                />
+              </svg>
+              market archive
+            </button>
+          </section>
+          <div class="quick" aria-label="Trading sessions">
+            <button>Jun 02<b>Peak</b></button>
+            <button>Jun 04<b>−1.84%</b></button>
+            <button>Jun 05<b>−5.54%</b></button>
+            <button>Jun 08<b>−8.29%</b></button>
+          </div>
+          <aside id="report" aria-label="Market report">
+            <div class="heading">
+              <h2>June 2–8, 2026</h2>
+              <button id="close" aria-label="Close report">×</button>
+            </div>
+            <div class="labels">
+              <b>Three trading sessions</b><span>Close / Change</span>
+            </div>
+            <details>
+              <summary>
+                <time datetime="2026-06-02">Jun 02</time><span>8,801.49</span
+                ><b>Peak</b>
+              </summary>
+              <article>
+                <h3>Record close</h3>
+                <p>
+                  The KOSPI closed above 8,800 for the first time. This peak is
+                  the starting point for the three declines that followed.
+                </p>
+              </article>
+            </details>
+            <details>
+              <summary>
+                <time datetime="2026-06-04">Jun 04</time><span>8,639.41</span
+                ><b>−1.84%</b>
+              </summary>
+              <article>
+                <h3>First decline · −162.08 pts</h3>
+                <p>
+                  The index slipped below 8,700 in the first session after the
+                  peak. This was the smallest of the three daily losses.
+                </p>
+              </article>
+            </details>
+            <details>
+              <summary>
+                <time datetime="2026-06-05">Jun 05</time><span>8,160.59</span
+                ><b>−5.54%</b>
+              </summary>
+              <article>
+                <h3>Losses accelerate · −478.82 pts</h3>
+                <p>
+                  Friday’s loss was nearly three times Thursday’s. By the
+                  weekend, the index had lost 640.90 points from its peak.
+                </p>
+              </article>
+            </details>
+            <details>
+              <summary>
+                <time datetime="2026-06-08">Jun 08</time><span>7,484.41</span
+                ><b>−8.29%</b>
+              </summary>
+              <article>
+                <h3>Below 7,500 · −676.18 pts</h3>
+                <p>
+                  Monday’s drop exceeded the previous two losses combined. The
+                  index ended the session 1,317.08 points below the June 2
+                  close.
+                </p>
+              </article>
+            </details>
+            <div class="total"><strong>−1,317.08 pts</strong>Net change</div>
+            <button class="cta" data-timeline>
+              Explore the timeline <span>↗</span>
+            </button>
+            <footer>Korea Composite Stock Price Index</footer>
+          </aside>
+        </main>
+        <dialog aria-labelledby="about-title">
+          <form method="dialog">
+            <button aria-label="Close about">×</button>
+          </form>
+          <h2 id="about-title">Market Archive</h2>
+          <p>
+            This poster follows the KOSPI from June 2 to June 8, 2026. Each blue
+            bar shows the percentage change from the previous close. Select a
+            bar to read about that session.
+          </p>
+          <p>Design reference · Design Culture Now</p>
+        </dialog>
+      </body>
+    </html>
   </body>
 </html>

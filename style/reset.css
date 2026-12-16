@@ -4,6 +4,27 @@
 *::after {
   box-sizing: border-box;
 }
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img,
+picture {
+  display: block;
+  width: 100%;
+}
 
 /* Prevent font size inflation */
 html {
@@ -13,7 +34,6 @@ html {
 }
 
 /* Remove default margin in favour of better control in authored CSS */
-/* 마진값을 없애버리는 코드 */
 body,
 h1,
 h2,
@@ -34,7 +54,6 @@ ol[role="list"] {
 }
 
 /* Set core body defaults */
-/* 글자 베이스라인과 밑 베이스라인 사이값 */
 body {
   min-height: 100vh;
   line-height: 1.5;
@@ -50,7 +69,6 @@ input,
 label {
   line-height: 1.1;
 }
-/* 영문기준이라서 한글기준으로 하려면 1.2는 되어야할거임 */
 
 /* Balance text wrapping on headings */
 h1,
@@ -70,7 +88,9 @@ a:not([class]) {
 img,
 picture,
 iframe,
-video {
+video,
+audio,
+svg {
   max-width: 100%;
   display: block;
 }
