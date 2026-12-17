@@ -3,6 +3,7 @@ const panel = document.querySelector("#report");
 const toggle = document.querySelector("#toggle");
 const cards = [...panel.querySelectorAll("details")];
 const compact = matchMedia("(max-width: 959px)");
+const mobile = matchMedia("(max-width: 599px)");
 const about = document.querySelector("#about");
 const buffett = document.querySelector("#buffett");
 
@@ -13,8 +14,7 @@ function showPanel(open) {
   if (!open && panel.contains(document.activeElement)) toggle.focus();
 }
 
-function selectCard(index, focus = false) {
-  showPanel(true);
+function setSelection(index = -1) {
   cards.forEach((card, i) => {
     card.open = i === index;
   });
@@ -23,16 +23,23 @@ function selectCard(index, focus = false) {
     button.classList.toggle("active", active);
     button.setAttribute("aria-expanded", String(active));
   });
+}
+
+function selectCard(index, focus = false) {
+  showPanel(true);
+  setSelection(index);
+  updateReplay(sessions.findIndex(([, card]) => card === index));
   const card = cards[index];
   if (focus) card.querySelector("summary").focus({ preventScroll: true });
   panel.scrollTo({ top: Math.max(0, card.offsetTop - 16), behavior: "smooth" });
 }
 
 function resetLayout() {
-  showPanel(!matchMedia("(max-width: 599px)").matches);
+  showPanel(!mobile.matches);
 }
 resetLayout();
 compact.addEventListener("change", resetLayout);
+mobile.addEventListener("change", resetLayout);
 toggle.onclick = () => showPanel(panel.inert);
 document.querySelector("#close").onclick = () => showPanel(false);
 
@@ -46,7 +53,7 @@ document.querySelectorAll("[data-day], [data-card]").forEach((button) => {
 cards.forEach((card, i) => {
   card.querySelector("summary").onclick = (event) => {
     event.preventDefault();
-    if (card.open) card.open = false;
+    if (card.open) setSelection();
     else selectCard(i);
   };
 });
@@ -63,9 +70,8 @@ document.querySelectorAll("[data-timeline]").forEach((button) => {
 document.querySelectorAll("[data-home]").forEach((button) => {
   button.onclick = () => {
     resetLayout();
-    cards.forEach((card) => {
-      card.open = false;
-    });
+    setSelection();
+    updateReplay(0);
     panel.scrollTop = 0;
     document.querySelectorAll(".axis > *").forEach((el) => {
       el.getAnimations().forEach((animation) => {
@@ -90,15 +96,19 @@ const sessions = [
   ["Jun 04", 1],
   ["Jun 05", 6],
   ["Jun 08", 2],
-  ["Jun–Dec chart", 3],
+  ["Jun–Dec sources", 3],
   ["Market events", 4],
   ["Dec 16", 5],
 ];
-replay.addEventListener("input", () => {
-  const [label, card] = sessions[Number(replay.value)];
+function updateReplay(index) {
+  const [label] = sessions[index];
+  replay.value = index;
   replayLabel.textContent = label;
   replay.setAttribute("aria-valuetext", label);
-  selectCard(card);
+}
+updateReplay(0);
+replay.addEventListener("input", () => {
+  selectCard(sessions[Number(replay.value)][1]);
 });
 
 const poster = document.querySelector(".poster");
@@ -110,27 +120,18 @@ document.querySelectorAll(".axis .bar").forEach((bar) => {
     startX = 0,
     distance = 0,
     moved = false,
-    spring,
-    lastX = 0,
-    lastTime = 0,
-    velocity = 0;
+    spring;
   bar.addEventListener("pointerdown", (event) => {
     if (event.button !== 0) return;
     spring?.cancel();
     pointer = event.pointerId;
-    startX = lastX = event.clientX;
-    lastTime = event.timeStamp;
-    velocity = 0;
+    startX = event.clientX;
     distance = 0;
     moved = false;
     bar.setPointerCapture(pointer);
   });
   bar.addEventListener("pointermove", (event) => {
     if (event.pointerId !== pointer) return;
-    const elapsed = Math.max(1, event.timeStamp - lastTime);
-    velocity = (event.clientX - lastX) / elapsed;
-    lastX = event.clientX;
-    lastTime = event.timeStamp;
     const delta = event.clientX - startX;
     if (Math.abs(delta) > 5) moved = true;
     if (!moved) return;
@@ -252,7 +253,6 @@ function endSwipe(event) {
   });
 });
 renderStory(0);
-matchMedia("(max-width: 599px)").addEventListener("change", resetLayout);
 
 // Press FALL three times to open the hidden simulation.
 const trigger = document.querySelector(".crash-trigger");

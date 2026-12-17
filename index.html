@@ -6,9 +6,6 @@
     <title>[IIDB262] 조성림 202520319</title>
     <link rel="stylesheet" href="style/reset.css" />
     <link rel="stylesheet" href="style/style.css" />
-    <script src="./script/toggle.js">
-      defer
-    </script>
     <script src="./script.js" defer></script>
   </head>
   <body>
@@ -114,15 +111,6 @@
         <div class="story-track" aria-hidden="true"><i></i></div>
         <button id="story-open">Open snapshot ↗</button>
       </section>
-      <div class="quick" aria-label="Market content">
-        <button data-card="0">June peak</button
-        ><button data-card="1">June 4</button>
-        <button data-card="2">June 8</button
-        ><button data-card="3">Chart</button>
-        <button data-card="4">Events</button
-        ><button data-card="5">Latest</button
-        ><button data-card="6">June 5</button>
-      </div>
       <aside id="report" aria-label="Market report">
         <div class="heading">
           <h2>Market archive</h2>
@@ -146,7 +134,7 @@
           <p>Drag to explore the archive.</p>
         </section>
         <div class="cards">
-          <details data-id="0">
+          <details>
             <summary>
               <small>01 · Peak</small><strong>June 02</strong><b>8,801.49</b>
             </summary>
@@ -161,7 +149,7 @@
               >
             </article>
           </details>
-          <details data-id="1">
+          <details>
             <summary>
               <small>02 · Decline</small><strong>June 04</strong><b>−1.84%</b>
             </summary>
@@ -176,7 +164,7 @@
               >
             </article>
           </details>
-          <details data-id="2">
+          <details>
             <summary>
               <small>03 · Circuit breaker</small><strong>June 08</strong
               ><b>−8.29%</b>
@@ -192,26 +180,21 @@
               >
             </article>
           </details>
-          <details data-id="3">
+          <details>
             <summary>
-              <small>04 · Index chart</small><strong>June–December</strong
+              <small>04 · Data sources</small><strong>June–December</strong
               ><b>↗</b>
             </summary>
             <article>
               <h3>Selected closing levels</h3>
-              <img
-                class="chart"
-                src="market-chart.svg"
-                alt="Selected KOSPI closes decline from 8,801 in June to 5,040 on December 16"
-              />
               <p>
-                Selected dates, not daily prices. Lines connect observations for
-                reference.
+                Explore the sources for selected closing levels from June to
+                December.
               </p>
               <a href="#sources">Data sources ↓</a>
             </article>
           </details>
-          <details data-id="4">
+          <details>
             <summary>
               <small>05 · Market events</small><strong>Trading alerts</strong
               ><b>↗</b>
@@ -259,7 +242,7 @@
               </div>
             </article>
           </details>
-          <details data-id="5">
+          <details>
             <summary>
               <small>06 · Latest close</small><strong>December 16</strong
               ><b>5,039.69</b>
@@ -275,7 +258,7 @@
               >
             </article>
           </details>
-          <details data-id="6">
+          <details>
             <summary>
               <small>June session · June 05</small
               ><strong>Second decline</strong><b>−5.54%</b>
@@ -294,7 +277,7 @@
           </details>
         </div>
         <footer id="sources">
-          <h3>Chart sources</h3>
+          <h3>Data sources</h3>
           <a href="https://www.yna.co.kr/view/AKR20260602130900008"
             >June · Yonhap</a
           >
@@ -366,7 +349,7 @@
         </button>
       </div>
       <p class="credit">
-        Illustrative motion · Trading resumes after the halt.
+        Illustrative simulation of a trading halt.
       </p>
     </dialog>
     <dialog id="buffett" aria-labelledby="buffett-title">
@@ -375,18 +358,6 @@
       </form>
       <small>Hidden archive · 01</small>
       <h2 id="buffett-title">Warren Buffett</h2>
-      <img
-        class="portrait"
-        src="./image(1).webp"
-        alt="Warren Buffett memorial, 1930–2026"
-        onerror="
-          this.hidden = true;
-          this.nextElementSibling.hidden = false;
-        "
-      />
-      <p class="image-fallback" hidden>
-        Add image(1).webp beside index.html to display the memorial.
-      </p>
       <p>
         Born in Omaha in 1930, Buffett studied under Benjamin Graham at
         Columbia. He took control of Berkshire Hathaway in 1965 and built it
